@@ -179,6 +179,13 @@ def test_escape_silent() -> None:
     assert escape(None) == Markup(None)
     assert escape_silent("<foo>") == Markup("&lt;foo&gt;")
 
+def test_escape_silent_preserves_markup_instance() -> None:
+    value = Markup("<em>safe</em>")
+
+    assert escape_silent(value) == value
+    assert type(escape_silent(value)) is Markup
+
+
 
 def test_splitting() -> None:
     expect = [Markup("a"), Markup("b")]
